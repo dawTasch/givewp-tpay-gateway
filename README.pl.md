@@ -6,7 +6,7 @@ Wtyczka pozwala zbierać darowizny na stronie WordPress przez **[GiveWP](https:/
 
 Wtyczka powstała dla [Ostoi](https://ostoja.gda.pl). Jest darmowa i otwarta (GPL-2.0-or-later). Może z niej korzystać każda organizacja, która używa GiveWP i Tpay.
 
-> **Status: 0.1.0, testy w Sandboxie.** Nie przełączaj na produkcję przed przejściem [listy testów](#5-testy-w-sandboxie).
+> **Status: 0.3.0, w użyciu produkcyjnym.** Sprawdzone end-to-end na prawdziwych płatnościach Tpay i zwrotach. [Tryb testowy](#5-tryb-testowy-opcjonalnie) służy tylko do prób bez prawdziwych pieniędzy.
 
 ---
 
@@ -57,7 +57,7 @@ Wszystko działa na Waszym obecnym hostingu WordPressa. Nie potrzeba dodatkowego
 | GiveWP | Formularze, darowizny, darczyńcy, raporty, maile, RODO |
 | Ta wtyczka | Komunikacja z Tpay, weryfikacja powiadomień, zmiana statusu |
 | Tpay | Strona płatności, BLIK, banki, karty, wypłaty |
-| Wtyczka do maili (opcjonalnie) | Niezawodne doręczanie maili GiveWP, zob. [Maile](#maile) |
+| Konfiguracja poczty WordPress (poza wtyczką) | Wysyłka maili GiveWP, zob. [Maile](#maile) |
 
 ## Wymagania
 
@@ -111,26 +111,15 @@ Klucze nie trafią wtedy ani do bazy danych, ani do jej kopii zapasowych, ani do
 2. **Darowizny → Ustawienia → Bramki płatności → Bramki**: włącz **Tpay** dla używanych typów formularzy.
 3. **Darowizny → Ustawienia → Bramki płatności → Tpay**: sprawdź tabelę statusu i kliknij **Testuj połączenie** przy każdym skonfigurowanym środowisku.
 
-### 5. Testy w Sandboxie
+### 5. Tryb testowy (opcjonalnie)
 
-Włącz **„Tryb testowy” GiveWP** (Darowizny → Ustawienia → Bramki płatności → Bramki → *Tryb testowy*).
+Żeby wypróbować płatności bez prawdziwych pieniędzy, włącz **„Tryb testowy” GiveWP** (Darowizny → Ustawienia → Bramki płatności → Bramki → *Tryb testowy*). Nowe darowizny idą wtedy do Sandboxa Tpay (`secure.sandbox.tpay.com`) i używają kluczy Sandbox.
 
-- [ ] Darowizna, przekierowanie do `secure.sandbox.tpay.com`, płatność, powrót na stronę potwierdzenia.
-- [ ] Po kilku sekundach darowizna ma status **Zakończona** i notatkę *„Płatność potwierdzona przez Tpay (TR-…)”*.
-- [ ] Darczyńca dostał mail z potwierdzeniem GiveWP.
-- [ ] Porzucona płatność zostaje jako **Oczekująca**.
-- [ ] `curl -X POST "<adres powiadomień>"` zwraca `401 FALSE`. Adres powiadomień jest widoczny w ustawieniach Tpay.
-- [ ] W **Darowizny → Narzędzia → Logi** nie ma błędów „Tpay:”.
-
-### 6. Produkcja
-
-Upewnij się, że klucze produkcyjne są skonfigurowane, a *Testuj połączenie (Produkcja)* świeci na zielono. Potem **wyłącz „Tryb testowy” GiveWP** i zrób jedną małą, prawdziwą darowiznę, np. 1 zł BLIK-iem. Możesz ją zwrócić w Panelu Tpay; darowizna zmieni wtedy status na *Zwrócona*.
-
-Darowizny rozpoczęte przed przełączeniem są nadal weryfikowane w środowisku, w którym powstały.
+Wyłącz tryb testowy, żeby przyjmować prawdziwe płatności. Darowizny rozpoczęte w trybie testowym pozostają weryfikowane w Sandboxie, a prawdziwe – w produkcji, więc obie grupy się nie mieszają.
 
 ## Maile
 
-GiveWP wysyła potwierdzenia dla darczyńców i powiadomienia dla administratora przez `wp_mail()`. Żeby maile docierały, zainstaluj wtyczkę **FluentSMTP** lub **WP Mail SMTP** i podłącz ją przez **API** do dostawcy maili transakcyjnych (Brevo, Amazon SES, Mailgun, Postmark, SendGrid…). Klucz API dostawcy trzymaj w `wp-config.php`. Skonfiguruj też SPF, DKIM i DMARC dla domeny.
+Maile **nie są częścią tej wtyczki**. Wtyczka zmienia tylko status darowizny; GiveWP wysyła potwierdzenia standardową funkcją WordPressa (`wp_mail()`). Sposób wysyłki (SMTP, API dostawcy maili transakcyjnych, domena nadawcy, SPF/DKIM) to konfiguracja WordPressa po stronie strony.
 
 ## Rozwiązywanie problemów
 
@@ -169,7 +158,7 @@ Nowe wydanie: podbij `Version:` w `ostoja-tpay-givewp/ostoja-tpay-givewp.php` i 
 
 ## Wyłączenie odpowiedzialności
 
-Wtyczka jest **darmowym łącznikiem** między GiveWP a Tpay, udostępnianym **„tak jak jest”, bez jakiejkolwiek gwarancji** i bez odpowiedzialności autorów (zob. sekcje 11–12 [licencji GPL](LICENSE)). Używasz jej na własne ryzyko. Za konto i umowę z Tpay, konfigurację, testy przed uruchomieniem oraz zgodność z prawem (w tym obowiązki RODO wobec darczyńców) odpowiada właściciel strony. Płatności obsługuje Tpay na podstawie umowy między właścicielem strony a Tpay.
+Wtyczka jest **darmowym łącznikiem** między GiveWP a Tpay, udostępnianym **„tak jak jest”, bez jakiejkolwiek gwarancji** i bez odpowiedzialności autorów (zob. sekcje 11–12 [licencji GPL](LICENSE)). Używasz jej na własne ryzyko. Za konto i umowę z Tpay, konfigurację oraz zgodność z prawem (w tym obowiązki RODO wobec darczyńców) odpowiada właściciel strony. Płatności obsługuje Tpay na podstawie umowy między właścicielem strony a Tpay.
 
 ## Licencja
 

@@ -22,6 +22,9 @@ transaction is re-fetched from the Tpay API (ID, amount and currency must match)
 * API keys can be kept in wp-config.php; secrets are never rendered in HTML
 * Idempotent notification handling (no duplicate receipts)
 
+Emails are not sent by this plugin. GiveWP sends its receipts through the standard WordPress mail function,
+so delivery is configured in WordPress (SMTP or a mail provider), not here.
+
 This plugin is not affiliated with or endorsed by Tpay (Krajowy Integrator Płatności S.A.) or GiveWP.
 
 == External services ==
@@ -39,7 +42,7 @@ Payments are processed by Tpay under the site owner's own agreement with Tpay; T
 == Disclaimer ==
 
 This plugin is a free connector provided "as is", without warranty of any kind (see sections 11–12 of the GPL).
-The site owner is responsible for their Tpay account, configuration, testing and compliance.
+The site owner is responsible for their Tpay account, configuration and compliance.
 
 == Installation ==
 
@@ -48,7 +51,9 @@ The site owner is responsible for their Tpay account, configuration, testing and
    (optional OSTOJA_TPAY_SECURITY_CODE); sandbox: OSTOJA_TPAY_SANDBOX_CLIENT_ID, OSTOJA_TPAY_SANDBOX_CLIENT_SECRET
    (optional OSTOJA_TPAY_SANDBOX_SECURITY_CODE) – or in Donations → Settings → Payment Gateways → Tpay.
 3. Enable the Tpay gateway and set the GiveWP currency to PLN.
-4. Turn GiveWP Test mode on, use "Test connection" and make a sandbox donation. Turn Test mode off to go live.
+4. Check the status table under Donations → Settings → Payment Gateways → Tpay and use "Test connection".
+5. To try payments without real money, turn GiveWP Test mode on (new donations then go to the Tpay sandbox).
+   Turn it off for live payments.
 
 == Changelog ==
 
@@ -70,7 +75,7 @@ The site owner is responsible for their Tpay account, configuration, testing and
 * Each donation is created and verified in its own environment (GiveWP donation mode).
 
 = 0.1.1 =
-* Fix: accept the paid amount from the signed notification when the Tpay API omits payments.amountPaid (verified in sandbox).
+* Fix: accept the paid amount from the signed notification when the Tpay API omits payments.amountPaid.
 
 = 0.1.0 =
-* First version for sandbox testing.
+* Initial version.

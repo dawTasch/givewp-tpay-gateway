@@ -6,7 +6,7 @@ Accept donations in your WordPress site with **[GiveWP](https://wordpress.org/pl
 
 Built for [Ostoja](https://ostoja.gda.pl). Free and open source (GPL-2.0-or-later). Any organisation that uses GiveWP and Tpay can use it.
 
-> **Status: 0.1.0, sandbox testing.** Do not switch to production until you have run the [test checklist](#5-test-in-sandbox).
+> **Status: 0.3.0, in production use.** Verified end-to-end with live Tpay payments and refunds. Use the [Test mode](#5-test-mode-optional) only when you want to try payments without real money.
 
 ---
 
@@ -54,7 +54,7 @@ Everything runs on your existing WordPress hosting. No extra server or SaaS is n
 | GiveWP | Forms, donations, donors, reports, emails, GDPR |
 | This plugin | Talks to Tpay, verifies notifications, updates donation status |
 | Tpay | Payment page, BLIK, banks, cards, payouts |
-| SMTP/API mail plugin (optional) | Reliable delivery of GiveWP emails, see [Emails](#emails) |
+| WordPress mail setup (outside this plugin) | Delivery of GiveWP emails, see [Emails](#emails) |
 
 ## Requirements
 
@@ -108,26 +108,15 @@ This way the keys never reach the database, database backups or the admin UI. Yo
 2. **Donations → Settings → Payment Gateways → Gateways**: enable **Tpay** for the form types you use.
 3. **Donations → Settings → Payment Gateways → Tpay**: check the status table and click **Test connection** for each configured environment.
 
-### 5. Test in sandbox
+### 5. Test mode (optional)
 
-Turn **GiveWP Test mode on** (Donations → Settings → Payment Gateways → Gateways → *Test mode*).
+To try payments without real money, turn **GiveWP Test mode on** (Donations → Settings → Payment Gateways → Gateways → *Test mode*). New donations then go to the Tpay sandbox (`secure.sandbox.tpay.com`), using the sandbox keys.
 
-- [ ] Make a donation, get redirected to `secure.sandbox.tpay.com`, pay, return to the confirmation page.
-- [ ] Within a few seconds the donation is **Complete** with the note *"Płatność potwierdzona przez Tpay (TR-…)"* (plugin messages are currently in Polish).
-- [ ] The donor receives the GiveWP receipt email.
-- [ ] An abandoned payment stays **Pending**.
-- [ ] `curl -X POST "<notification URL>"` returns `401 FALSE`. The notification URL is shown on the Tpay settings screen.
-- [ ] **Donations → Tools → Logs** shows no `Tpay:` errors.
-
-### 6. Go live
-
-Make sure the production keys are configured and *Test connection (Production)* is green. Then turn **GiveWP Test mode off** and make one small real donation, for example 1 zł via BLIK. You can refund it in the Tpay panel; the donation will then switch to *Refunded*.
-
-Donations started before the switch are still verified in the environment they were created in.
+Turn Test mode off to accept live payments. Donations started while Test mode was on stay verified in the sandbox, and live donations are verified against production, so the two never mix.
 
 ## Emails
 
-GiveWP sends donor receipts and admin notifications through `wp_mail()`. For reliable delivery, install a mail plugin such as **FluentSMTP** or **WP Mail SMTP**, connect it to a transactional email provider's **API** (Brevo, Amazon SES, Mailgun, Postmark, SendGrid…), and keep the provider's API key in `wp-config.php`. Also set up SPF, DKIM and DMARC for your domain.
+Emails are **not part of this plugin**. The plugin only changes the donation status; GiveWP then sends its receipts through the standard WordPress mail function (`wp_mail()`). How mail is delivered (SMTP, a transactional provider's API, sender domain, SPF/DKIM) is a WordPress configuration matter for your site.
 
 ## Troubleshooting
 
@@ -179,7 +168,7 @@ bin/                      test and build scripts
 
 ## Disclaimer
 
-This plugin is a **free connector** between GiveWP and Tpay, provided **"as is", without warranty of any kind** and without any liability of the authors (see sections 11–12 of the [GPL](LICENSE)). You use it at your own risk. You are responsible for your Tpay account and agreement, your configuration, testing before going live, and legal compliance (including privacy and GDPR obligations towards your donors). Payments are processed by Tpay under your own agreement with Tpay.
+This plugin is a **free connector** between GiveWP and Tpay, provided **"as is", without warranty of any kind** and without any liability of the authors (see sections 11–12 of the [GPL](LICENSE)). You use it at your own risk. You are responsible for your Tpay account and agreement, your configuration, and legal compliance (including privacy and GDPR obligations towards your donors). Payments are processed by Tpay under your own agreement with Tpay.
 
 ## License
 
