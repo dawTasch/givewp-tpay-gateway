@@ -160,11 +160,6 @@ tests/                    standalone tests
 bin/                      test and build scripts
 ```
 
-## Roadmap
-
-- Poll Tpay for donations still pending after N hours, in case a notification was lost
-- Refunds started from the GiveWP admin through the Tpay API
-- Recurring donations
 
 ## Disclaimer
 

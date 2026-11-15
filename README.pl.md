@@ -150,11 +150,6 @@ bin/build-zip.sh     # dist/ostoja-tpay-givewp-<wersja>.zip
 
 Nowe wydanie: podbij `Version:` w `ostoja-tpay-givewp/ostoja-tpay-givewp.php` i `Stable tag` w `readme.txt`, a potem wypchnij tag `vX.Y.Z`. GitHub Actions uruchomi testy i dołączy plik ZIP do GitHub Release.
 
-## Plany
-
-- Automatyczne sprawdzanie w Tpay darowizn, które są „Oczekujące” od wielu godzin (na wypadek zgubionego powiadomienia)
-- Zwroty zlecane z panelu GiveWP przez API Tpay
-- Darowizny cykliczne
 
 ## Wyłączenie odpowiedzialności
 
