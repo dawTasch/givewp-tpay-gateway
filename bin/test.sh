@@ -7,6 +7,7 @@ cd "$(dirname "$0")/.."
 run() {
   find ostoja-tpay-givewp -name '*.php' -print0 | xargs -0 -n1 php -l | grep -v '^No syntax errors' || true
   php tests/JwsVerifierTest.php
+  php tests/DonorLockdownTest.php
 }
 
 if [ "${DOCKER:-1}" = "0" ]; then

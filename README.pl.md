@@ -140,10 +140,21 @@ Maile **nie są częścią tej wtyczki**. Wtyczka zmienia tylko status darowizny
 
 Znalazłeś podatność? Zgłoś ją prywatnie przez GitHub Security Advisories, nie w publicznym zgłoszeniu (issue).
 
+## Darczyńca bez konta i bez panelu
+
+GiveWP domyślnie zakłada konto WordPress każdemu nowemu darczyńcy (formularze v3), udostępnia panel darczyńcy, a w REST API publikuje imiona, nazwiska, sumy wpłat i komentarze. **Gdy ta wtyczka jest włączona, wszystko to jest wyłączone.** Darczyńca wypełnia formularz, płaci i dostaje mail. Nie ma do tego przełącznika.
+
+- **Konta:** brak nowych kont, logowania, rejestracji i zmiany hasła przez GiveWP.
+- **Strony:** panel darczyńcy, historia wpłat i ściana darczyńców oraz bloki kampanii z darczyńcami, wpłatami, komentarzami i statystykami są wyłączone. Znika też link do panelu na stronie podziękowania.
+- **Maile:** znaczniki `{receipt_link}`, `{receipt_link_url}`, `{donation_history_link}` i `{email_access_link}` są puste.
+- **Dane i statystyki:** uprawnienia GiveWP i jego REST API są dostępne tylko dla administratorów (`manage_options`); stare `/give-api/` jest wyłączone całkowicie. Role GiveWP Manager, Accountant i Worker tracą dostęp do GiveWP.
+
+Bloki kampanii GiveWP, które pobierają dane przez REST, nie będą działać dla odwiedzających. Formularz darowizny i powiadomienia Tpay działają bez zmian. Wtyczka nie usuwa kont założonych wcześniej. Po jej wyłączeniu wraca domyślne zachowanie GiveWP.
+
 ## Dla programistów
 
 ```bash
-bin/test.sh          # php -l + testy weryfikacji JWS na PHP 7.4 i 8.3 (Docker)
+bin/test.sh          # php -l + testy (JWS, blokada kont) na PHP 7.4 i 8.3 (Docker)
 DOCKER=0 bin/test.sh # to samo na lokalnym PHP
 bin/build-zip.sh     # dist/ostoja-tpay-givewp-<wersja>.zip
 ```

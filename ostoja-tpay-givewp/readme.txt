@@ -4,7 +4,7 @@ Tags: givewp, donations, tpay, blik, payment gateway
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.3.0
+Stable tag: 0.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,6 +56,9 @@ The site owner is responsible for their Tpay account, configuration and complian
    Turn it off for live payments.
 
 == Changelog ==
+
+= 0.5.0 =
+* Changed: while the plugin is active, donors get no WordPress account, login, Donor Dashboard or access links, and GiveWP data (capabilities, statistics, REST API) is available to administrators only. The old /give-api/ endpoint is off. There is no switch for this.
 
 = 0.3.0 =
 * Security: a notification must match our own transaction title (tr_id), so other Tpay merchants cannot complete or refund a donation by reusing its reference.

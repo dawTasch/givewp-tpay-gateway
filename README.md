@@ -137,10 +137,21 @@ Emails are **not part of this plugin**. The plugin only changes the donation sta
 
 Found a vulnerability? Please report it privately via GitHub Security Advisories, not in a public issue.
 
+## Donors without accounts or a dashboard
+
+By default GiveWP creates a WordPress account for every new donor (v3 forms), offers a Donor Dashboard and publishes donor names, totals and comments in its REST API. **While this plugin is active, all of that is off.** Donors fill in the form, pay and get an email. There is no switch for it.
+
+- **Accounts:** no new accounts, login, registration or password change through GiveWP.
+- **Pages:** the Donor Dashboard, donation history, donor wall and the campaign donors, donations, comments and stats blocks are disabled. The dashboard link on the thank-you page is hidden.
+- **Emails:** the `{receipt_link}`, `{receipt_link_url}`, `{donation_history_link}` and `{email_access_link}` tags are empty.
+- **Data and statistics:** GiveWP capabilities and its REST API are for administrators (`manage_options`) only; the old `/give-api/` is off entirely. The GiveWP Manager, Accountant and Worker roles lose access to GiveWP.
+
+GiveWP campaign blocks that load data over REST will not work for visitors. The donation form and Tpay notifications are not affected. Existing accounts are not deleted. Deactivating the plugin restores GiveWP's default behaviour.
+
 ## Development
 
 ```bash
-bin/test.sh          # php -l + JWS verifier tests on PHP 7.4 and 8.3 (Docker)
+bin/test.sh          # php -l + tests (JWS, donor lockdown) on PHP 7.4 and 8.3 (Docker)
 DOCKER=0 bin/test.sh # same, using local PHP
 bin/build-zip.sh     # dist/ostoja-tpay-givewp-<version>.zip
 ```
